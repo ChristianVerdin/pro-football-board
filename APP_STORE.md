@@ -9,7 +9,7 @@ Version 1.0.1 (build 3), iOS 17.0+, iPhone and iPad. Stats only: no wagering con
 | Version (build) | Submitted | Live | What |
 | --- | --- | --- | --- |
 | 1.0.0 (2) | 11-15 | never released | First submission. In review for 12 days, then removed from review on 11-27 before a decision |
-| 1.0.1 (3) | 11-27 | pending review | Becomes the first release: clearer suspended and delayed states, a season-complete message, a retry when the live call is refused, widget cache labels, a once-per-version rating prompt |
+| 1.0.1 (3) | 11-27 | 11-29 15:25 | First release: clearer suspended and delayed states, a season-complete message, a retry when the live call is refused, widget cache labels, a once-per-version rating prompt |
 
 All dates 2026, Central. Release type is `AFTER_APPROVAL`, so approval puts the version on the store by itself.
 Available in the United States only. 1.0.1 reuses the 1.0.0 version record, renamed, with build 3 attached.
