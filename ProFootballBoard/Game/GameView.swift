@@ -1,42 +1,37 @@
+import Observation
 import SwiftUI
 
-/// The game sheet. Owns its NavigationStack and its GameStore; polls while visible and in the foreground.
-struct GameView: View {
-    let gameID: String
-    @State private var store: GameStore
-    @State private var picked: GameTab?
-    @State private var filter: PlayFilter = .all
-    @State private var expanded: [String: Bool] = [:]
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
+/// Per-game view state that outlives the view: a game keeps its tab, play filter and open drives while it is hidden.
+@Observable @MainActor
+final class GameViewState {
+    var picked: GameTab?
+    var filter: PlayFilter = .all
+    var expanded: [String: Bool] = [:]
+}
 
-    init(gameID: String) {
-        self.gameID = gameID
-        _store = State(initialValue: GameStore(gameID: gameID))
+@MainActor
+final class GameViewStates {
+    private var states: [String: GameViewState] = [:]
+
+    func state(for id: String) -> GameViewState {
+        if let s = states[id] { return s }
+        let s = GameViewState()
+        states[id] = s
+        return s
     }
+
+    func prune(keeping open: [String]) { states = states.filter { open.contains($0.key) } }
+}
+
+/// One game's sheet, embeddable in a pane or a tab: no navigation chrome of its own. The window that hosts it
+/// starts and stops the store's polling, so only games on screen poll.
+struct GameView: View {
+    let store: GameStore
+    @Bindable var state: GameViewState
 
     var body: some View {
-        NavigationStack {
-            content
-                .background(Color(.systemBackground))
-                .toolbarBackground(Color(.systemBackground), for: .navigationBar)
-                .toolbar(.visible, for: .navigationBar)
-                .navigationTitle(title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-                }
-        }
-        .onAppear { if scenePhase != .background { store.start() } }
-        .onDisappear { store.stop() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background { store.stop() } else { store.start() }
-        }
-    }
-
-    private var title: String {
-        guard let s = store.sheet else { return "Game" }
-        return "\(s.awayAbbr) at \(s.homeAbbr)"
+        content
+            .background(Color(.systemBackground))
     }
 
     @ViewBuilder private var content: some View {
@@ -56,7 +51,7 @@ struct GameView: View {
     }
 
     private func loaded(_ sheet: GameSheet) -> some View {
-        let tab = picked ?? sheet.defaultTab
+        let tab = state.picked ?? sheet.defaultTab
         return ScrollView {
             VStack(spacing: 12) {
                 GameHeader(sheet: sheet)
@@ -75,7 +70,7 @@ struct GameView: View {
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             if sheet.phase != .pre {
-                TabBar(selection: Binding(get: { tab }, set: { picked = $0 }))
+                TabBar(selection: Binding(get: { tab }, set: { state.picked = $0 }))
                     .padding(.horizontal, 12)
                     .background(Color(.systemBackground))
             }
@@ -95,8 +90,8 @@ struct GameView: View {
             SheetEmpty(text: sheet.isOffGame ? "This game is \(sheet.statusText.lowercased())." : "No play-by-play detail for the Pro Bowl.")
         } else {
             switch tab {
-            case .drives: DrivesTab(sheet: sheet, expanded: $expanded)
-            case .plays: PlaysTab(sheet: sheet, filter: $filter)
+            case .drives: DrivesTab(sheet: sheet, expanded: $state.expanded)
+            case .plays: PlaysTab(sheet: sheet, filter: $state.filter)
             case .winProb: WinProbTab(sheet: sheet)
             case .scoring: ScoringTab(sheet: sheet)
             case .box: BoxTab(sheet: sheet)

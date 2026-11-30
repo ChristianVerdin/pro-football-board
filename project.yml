@@ -48,7 +48,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UIUserInterfaceStyle: Dark
         UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
+          UIApplicationSupportsMultipleScenes: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:
@@ -58,7 +58,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         UILaunchScreen:
           UIColorName: LaunchBackground
-        # pfb://board, ://live, ://following, ://about, ://game/<espn id>  (parsed in Model/Route.swift)
+        # pfb://board, ://live, ://following, ://games, ://about, ://game/<espn id>  (parsed in Model/Route.swift)
         CFBundleURLTypes:
           - CFBundleURLName: com.hoynelabs.profootballboard
             CFBundleURLSchemes: [pfb]

@@ -4,15 +4,38 @@ import SwiftUI
 struct ProFootballBoardApp: App {
     @State private var board = BoardStore()
     @State private var following = FollowStore()
-    @State private var router = Router()
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            WindowRoot(seed: nil, persistent: true)
                 .environment(board)
                 .environment(following)
-                .environment(router)
-                .onOpenURL { router.open(url: $0) }
         }
+        .commands { GameCommands() }
+
+        // "Open in New Window": its own workspace, seeded with one game, not saved.
+        WindowGroup(id: GameWindowScene.id, for: String.self) { $seed in
+            WindowRoot(seed: seed, persistent: false)
+                .environment(board)
+                .environment(following)
+        }
+    }
+}
+
+/// One window: its own router and workspace over the shared board and follow stores.
+private struct WindowRoot: View {
+    @State private var router: Router
+
+    init(seed: String?, persistent: Bool) {
+        let r = Router(workspace: WorkspaceModel(key: persistent ? WorkspaceModel.primaryKey : nil))
+        if let seed { r.open(.game(seed)) }
+        _router = State(initialValue: r)
+    }
+
+    var body: some View {
+        RootView()
+            .environment(router)
+            .focusedSceneValue(\.router, router)
+            .onOpenURL { router.open(url: $0) }
     }
 }

@@ -21,6 +21,8 @@ final class GameStore {
         self.clock = clock
     }
 
+    var isPolling: Bool { task != nil }
+
     /// Seconds until the next fetch, nil when the game is over and nothing more will change.
     nonisolated static func interval(for state: GameState?) -> TimeInterval? {
         switch state {

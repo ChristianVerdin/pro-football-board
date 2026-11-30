@@ -7,6 +7,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
     @State private var askingForReview = false
+    @State private var sceneID = UUID()
 
     /// A rating ask is polite only on a quiet board: no live game, no game sheet open, no error showing.
     private func askForReview() {
@@ -22,8 +23,6 @@ struct RootView: View {
         }
     }
 
-    private struct GameRef: Identifiable { let id: String }
-
     var body: some View {
         @Bindable var router = router
         TabView(selection: $router.tab) {
@@ -36,15 +35,16 @@ struct RootView: View {
             BoardView(filter: .following)
                 .tabItem { Label("Following", systemImage: "star") }
                 .tag(AppTab.following)
+            GamesView()
+                .tabItem { Label("Games", systemImage: "rectangle.split.2x1") }
+                .badge(router.workspace.state.open.count)
+                .tag(AppTab.games)
             AboutView()
                 .tabItem { Label("About", systemImage: "info.circle") }
                 .tag(AppTab.about)
         }
-        .sheet(item: Binding(get: { router.gameID.map(GameRef.init) }, set: { router.gameID = $0?.id })) { ref in
-            GameView(gameID: ref.id)
-        }
         .onChange(of: scenePhase, initial: true) { _, phase in
-            board.setActive(phase != .background)
+            board.setActive(phase != .background, scene: sceneID)
             if phase == .active { askForReview() }
         }
     }

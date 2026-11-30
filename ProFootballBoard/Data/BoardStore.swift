@@ -20,6 +20,7 @@ final class BoardStore {
     @ObservationIgnored private let api: any BoardAPI
     @ObservationIgnored private let clock: @Sendable () -> Date
     @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var activeScenes: Set<UUID> = []
     @ObservationIgnored private var topID: String?
     @ObservationIgnored private var rings: [String: [DeskRanking.Sample]] = [:]
     @ObservationIgnored private var snapshotFetchedAt: Date?
@@ -51,6 +52,12 @@ final class BoardStore {
 
     func deskSwing(for id: String) -> (points: Double, toward: Possession?) {
         DeskRanking.swing(rings[id] ?? [], now: clock())
+    }
+
+    /// Counts windows in the foreground, so one window going to the background does not stop another's polling.
+    func setActive(_ active: Bool, scene: UUID) {
+        if active { activeScenes.insert(scene) } else { activeScenes.remove(scene) }
+        setActive(!activeScenes.isEmpty)
     }
 
     /// Starts or pauses polling with the app scene: polls while the app is in the foreground.

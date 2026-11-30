@@ -6,6 +6,8 @@ struct GameCard: View {
     let seasonYear: Int?
     @Environment(FollowStore.self) private var following
     @Environment(Router.self) private var router
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.supportsMultipleWindows) private var multipleWindows
 
     private var info: StateInfo? { StateInfo(game) }
 
@@ -29,7 +31,14 @@ struct GameCard: View {
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .onTapGesture { router.open(.game(game.id)) }
         .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isButton)
         .accessibilityAction(named: "Open game") { router.open(.game(game.id)) }
+        .contextMenu {
+            Button("Open Game", systemImage: "arrow.up.right.square") { router.open(.game(game.id)) }
+            if multipleWindows {
+                Button("Open in New Window", systemImage: "macwindow.badge.plus") { openWindow(id: GameWindowScene.id, value: game.id) }
+            }
+        }
     }
 
     private var meta: some View {
