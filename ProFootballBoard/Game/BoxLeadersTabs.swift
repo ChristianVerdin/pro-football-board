@@ -61,7 +61,11 @@ struct BoxTab: View {
                 Text(sheet.homeAbbr).tag(PlayerSide.home)
             }
             .pickerStyle(.segmented)
-            ForEach(sheet.playerBox.groups(side), id: \.side) { group in
+            let groups = sheet.playerBox.groups(side)
+            if groups.isEmpty {
+                SheetEmpty(text: "No player stats for \(side == .home ? sheet.homeAbbr : sheet.awayAbbr) yet.", systemImage: "person.3")
+            }
+            ForEach(groups, id: \.side) { group in
                 let abbr = group.side == .away ? sheet.awayAbbr : sheet.homeAbbr
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
