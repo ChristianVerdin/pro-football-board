@@ -4,20 +4,25 @@ import SwiftUI
 struct ProFootballBoardApp: App {
     @State private var board = BoardStore()
     @State private var following = FollowStore()
+    @State private var zoom = TextZoom()
 
     var body: some Scene {
         WindowGroup {
             WindowRoot(seed: nil, persistent: true)
                 .environment(board)
                 .environment(following)
+                .environment(zoom)
+                .textZoom(zoom)
         }
-        .commands { GameCommands() }
+        .commands { GameCommands(zoom: zoom) }
 
         // "Open in New Window": its own workspace, seeded with one game, not saved.
         WindowGroup(id: GameWindowScene.id, for: String.self) { $seed in
             WindowRoot(seed: seed, persistent: false)
                 .environment(board)
                 .environment(following)
+                .environment(zoom)
+                .textZoom(zoom)
         }
     }
 }

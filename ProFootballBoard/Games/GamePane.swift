@@ -11,6 +11,8 @@ struct GamePane: View {
     @Environment(BoardStore.self) private var board
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var multipleWindows
+    @ScaledMetric(relativeTo: .subheadline) private var headerHeight = 38.0
+    @ScaledMetric(relativeTo: .subheadline) private var dot = 7.0
 
     var body: some View {
         let store = router.stores.store(for: id)
@@ -45,7 +47,7 @@ struct GamePane: View {
                 }
             } label: {
                 HStack(spacing: 6) {
-                    if summary.live { Circle().fill(BoardTheme.green).frame(width: 7, height: 7) }
+                    if summary.live { Circle().fill(BoardTheme.green).frame(width: dot, height: dot) }
                     Text(summary.title).font(.subheadline.weight(.bold)).lineLimit(1)
                     if !summary.detail.isEmpty {
                         Text(summary.detail).font(.footnote.monospacedDigit()).foregroundStyle(BoardTheme.muted).lineLimit(1)
@@ -56,13 +58,13 @@ struct GamePane: View {
             .accessibilityLabel("Pane \(index + 1), \(summary.spoken). Switch game")
             Spacer(minLength: 4)
             Button { router.workspace.close(id) } label: {
-                Image(systemName: "xmark").font(.footnote.weight(.semibold)).frame(width: 32, height: 32).contentShape(Rectangle())
+                Image(systemName: "xmark").font(.footnote.weight(.semibold)).frame(width: headerHeight * 0.85, height: headerHeight * 0.85).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Close \(summary.title.replacingOccurrences(of: " @ ", with: " at "))")
         }
         .padding(.horizontal, 12)
-        .frame(height: 38)
+        .frame(minHeight: headerHeight)
         .background(focused ? BoardTheme.card2 : BoardTheme.card)
         .foregroundStyle(BoardTheme.text)
     }

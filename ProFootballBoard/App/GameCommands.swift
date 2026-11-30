@@ -4,8 +4,9 @@ extension FocusedValues {
     @Entry var router: Router?
 }
 
-/// The Games menu in the Mac menu bar and the iPad shortcut list. Command-plus, minus and 0 are left free.
+/// The View zoom items and the Games menu in the Mac menu bar and the iPad shortcut list.
 struct GameCommands: Commands {
+    let zoom: TextZoom
     @FocusedValue(\.router) private var router
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var multipleWindows
@@ -14,6 +15,20 @@ struct GameCommands: Commands {
     private var hasGames: Bool { !(ws?.open.isEmpty ?? true) }
 
     var body: some Commands {
+        CommandGroup(after: .toolbar) {
+            Button("Zoom In") { zoom.zoomIn() }
+                .keyboardShortcut("=", modifiers: .command)
+                .disabled(!zoom.canZoomIn)
+            Button("Zoom In (Plus)") { zoom.zoomIn() }
+                .keyboardShortcut("+", modifiers: .command)
+                .disabled(!zoom.canZoomIn)
+            Button("Zoom Out") { zoom.zoomOut() }
+                .keyboardShortcut("-", modifiers: .command)
+                .disabled(!zoom.canZoomOut)
+            Button("Actual Size") { zoom.reset() }
+                .keyboardShortcut("0", modifiers: .command)
+                .disabled(zoom.isActualSize)
+        }
         CommandMenu("Games") {
             Button("Close Game") { if let id = ws?.selected { router?.workspace.close(id) } }
                 .keyboardShortcut("w", modifiers: .command)

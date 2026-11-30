@@ -6,11 +6,12 @@ struct FieldStrip: View {
     let situation: Situation
     let away: Team
     let home: Team
+    @ScaledMetric(relativeTo: .caption) private var stripHeight = 16.0
 
     var body: some View {
         if let pos = FieldPosition(situation) {
             strip(pos)
-                .frame(height: 16)
+                .frame(height: stripHeight)
                 .accessibilityElement()
                 .accessibilityLabel(label(pos))
         }

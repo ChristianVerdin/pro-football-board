@@ -91,6 +91,7 @@ targets:
     sources:
       - path: ProFootballBoardTests
       - path: ProFootballBoard/Model
+      - path: ProFootballBoard/Shared/TextZoom.swift
       - path: ProFootballBoard/Data
       - path: ProFootballBoardWidget
         excludes:

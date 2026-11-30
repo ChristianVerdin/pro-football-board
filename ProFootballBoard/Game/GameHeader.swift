@@ -26,7 +26,7 @@ struct GameHeader: View {
             SheetChip(abbr: abbr, colors: team?.chip ?? ChipColors(background: .neutralBG, foreground: .neutralFG))
             Text(team?.name.isEmpty == false ? team!.name : abbr).font(.headline)
             if possession == side {
-                Image(systemName: "circle.fill").font(.system(size: 8)).foregroundStyle(.orange)
+                Image(systemName: "circle.fill").font(.system(.caption2)).foregroundStyle(.orange)
                     .accessibilityLabel("Has the ball")
             }
             Spacer()

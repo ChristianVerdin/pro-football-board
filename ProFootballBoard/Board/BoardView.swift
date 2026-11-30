@@ -7,6 +7,8 @@ struct BoardView: View {
 
     private enum Pick: Hashable { case auto, all, window(GameWindow) }
     @State private var pick: Pick = .auto
+    @ScaledMetric(relativeTo: .subheadline) private var dot = 7.0
+    @ScaledMetric private var columnMin = 380.0
 
     private var games: [BoardGame] { board.games(for: filter, following: following) }
     private var windows: [GameWindow] { GameWindow.ordered(games) }
@@ -32,7 +34,7 @@ struct BoardView: View {
 
     private var seasonYear: Int? { board.live?.season.year ?? board.snapshot?.season.year }
 
-    private let columns = [GridItem(.adaptive(minimum: 380), spacing: 12, alignment: .top)]
+    private var columns: [GridItem] { [GridItem(.adaptive(minimum: columnMin), spacing: 12, alignment: .top)] }
 
     var body: some View {
         NavigationStack {
@@ -88,7 +90,7 @@ struct BoardView: View {
     private func chip(_ title: String, selected: Bool, live: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                if live { Circle().fill(BoardTheme.green).frame(width: 7, height: 7) }
+                if live { Circle().fill(BoardTheme.green).frame(width: dot, height: dot) }
                 Text(title).font(.subheadline.weight(.semibold))
             }
             .padding(.horizontal, 12)

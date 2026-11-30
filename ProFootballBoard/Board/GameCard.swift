@@ -170,13 +170,14 @@ struct FollowStar: View {
     let abbr: String
     let name: String
     @Environment(FollowStore.self) private var following
+    @ScaledMetric private var target = 44.0
 
     var body: some View {
         let on = following.isFollowing(abbr)
         Button { following.toggle(abbr) } label: {
             Image(systemName: on ? "star.fill" : "star")
                 .foregroundStyle(on ? BoardTheme.gold : BoardTheme.muted)
-                .frame(width: 44, height: 44)
+                .frame(width: target, height: target)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

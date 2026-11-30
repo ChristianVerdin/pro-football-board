@@ -7,13 +7,15 @@ struct GameTabStrip: View {
     @Environment(BoardStore.self) private var board
     @Environment(\.openWindow) private var openWindow
     @Environment(\.supportsMultipleWindows) private var multipleWindows
+    @ScaledMetric(relativeTo: .subheadline) private var row = 36.0
+    @ScaledMetric(relativeTo: .subheadline) private var dot = 7.0
 
     var body: some View {
         let ws = router.workspace.state
         HStack(spacing: 8) {
             Button { router.tab = .board } label: {
                 Label("Board", systemImage: "chevron.left").font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 10).frame(minHeight: 36)
+                    .padding(.horizontal, 10).frame(minHeight: row)
             }
             .buttonStyle(.plain)
             .foregroundStyle(BoardTheme.gold)
@@ -45,17 +47,17 @@ struct GameTabStrip: View {
         return HStack(spacing: 2) {
             Button { router.workspace.focus(id) } label: {
                 HStack(spacing: 6) {
-                    if s.live { Circle().fill(BoardTheme.green).frame(width: 7, height: 7) }
+                    if s.live { Circle().fill(BoardTheme.green).frame(width: dot, height: dot) }
                     Text(s.title).font(.subheadline.weight(.bold)).lineLimit(1)
                     if !s.detail.isEmpty { Text(s.detail).font(.caption.monospacedDigit()).lineLimit(1).opacity(0.8) }
                 }
-                .padding(.leading, 12).frame(minHeight: 36)
+                .padding(.leading, 12).frame(minHeight: row)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(s.spoken)
             .accessibilityAddTraits(selected ? .isSelected : [])
             Button { router.workspace.close(id) } label: {
-                Image(systemName: "xmark").font(.caption.weight(.bold)).frame(width: 30, height: 36).contentShape(Rectangle())
+                Image(systemName: "xmark").font(.caption.weight(.bold)).frame(width: row * 0.85, height: row).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Close \(s.title.replacingOccurrences(of: " @ ", with: " at "))")
@@ -75,7 +77,7 @@ struct GameTabStrip: View {
         HStack(spacing: 2) {
             ForEach(1...Workspace.maxPanes, id: \.self) { n in
                 Button { router.workspace.setLayout(n) } label: {
-                    Image(systemName: Self.symbol(n)).frame(width: 36, height: 32).contentShape(Rectangle())
+                    Image(systemName: Self.symbol(n)).frame(width: row, height: row * 0.9).contentShape(Rectangle())
                         .background(ws.layout == n ? BoardTheme.gold : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .foregroundStyle(ws.layout == n ? Color.black : BoardTheme.text)
                 }

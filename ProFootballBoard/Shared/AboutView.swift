@@ -21,6 +21,11 @@ struct AboutView: View {
                     Text("Stats only. No accounts, no ads, no tracking.")
                         .foregroundStyle(.secondary)
                 }
+                Section("Text size") {
+                    TextSizeControl()
+                    Text("Pinch on the board or a game, or press Command-plus and Command-minus on a keyboard, to change it too.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
                 Section("Data") {
                     Label("Scores and play data via ESPN", systemImage: "sportscourt")
                     Label("Season metrics from nflverse (CC BY 4.0)", systemImage: "chart.bar")

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct WinProbTab: View {
     let sheet: GameSheet
+    @ScaledMetric(relativeTo: .caption) private var chartHeight = 220.0
 
     private struct Marker: Identifiable {
         let id: Int
@@ -79,7 +80,7 @@ struct WinProbTab: View {
                 AxisValueLabel { Text("\(v.as(Int.self) ?? 0)%").font(.caption2) }
             }
         }
-        .frame(height: 220)
+        .frame(height: chartHeight)
         .padding(.top, 14)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(summary)

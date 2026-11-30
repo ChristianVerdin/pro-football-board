@@ -6,6 +6,7 @@ struct GamesView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @State private var states = GameViewStates()
+    @ScaledMetric private var paneMin = 340.0
 
     static let splitMinWidth: CGFloat = 600
 
@@ -46,7 +47,7 @@ struct GamesView: View {
 
     private func splitPanes(_ ws: Workspace, size: CGSize) -> some View {
         let shown = ws.panes.enumerated().compactMap { i, id in id.map { (index: i, id: $0) } }
-        let frames = PaneGrid.frames(count: shown.count, in: size)
+        let frames = PaneGrid.frames(count: shown.count, in: size, minWidth: paneMin)
         return ZStack(alignment: .topLeading) {
             ForEach(Array(shown.enumerated()), id: \.element.id) { n, pane in
                 GamePane(id: pane.id, index: pane.index, split: true, focused: ws.focused == pane.index,

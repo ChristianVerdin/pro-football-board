@@ -82,7 +82,7 @@ struct FieldTracker: View {
         ctx.stroke(ball, with: .color(.white), lineWidth: 1.5)
 
         for (abbr, x) in [(sheet.awayAbbr, 5.0), (sheet.homeAbbr, 115.0)] {
-            ctx.draw(Text(abbr).font(.system(size: min(labelSize, 12), weight: .heavy)).foregroundStyle(.white.opacity(0.9)), at: pt(x, 18))
+            ctx.draw(Text(abbr).font(.system(size: min(labelSize, 16), weight: .heavy)).foregroundStyle(.white.opacity(0.9)), at: pt(x, 18))
         }
     }
 }
