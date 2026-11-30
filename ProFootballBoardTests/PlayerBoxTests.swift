@@ -68,10 +68,10 @@ final class PlayerBoxTests: XCTestCase {
 
     func testLimitsAndTitleFallback() {
         let labels = (0..<20).map { "L\($0)" }
-        let rows = (0..<60).map { PlayerBoxRow(name: "P\($0)", stats: []) }
+        let rows = (0..<70).map { PlayerBoxRow(name: "P\($0)", stats: []) }
         let c = PlayerBoxCategory(key: "kickReturns", labels: labels, rows: rows)
         XCTAssertEqual(c.labels.count, 14)
-        XCTAssertEqual(c.rows.count, 40)
+        XCTAssertEqual(c.rows.count, 60)
         XCTAssertEqual(c.rows[0].stats.count, 14)
         XCTAssertEqual(c.title, "Kick Returns")
     }

@@ -9,8 +9,6 @@ struct GamePane: View {
     let state: GameViewState
     @Environment(Router.self) private var router
     @Environment(BoardStore.self) private var board
-    @Environment(\.openWindow) private var openWindow
-    @Environment(\.supportsMultipleWindows) private var multipleWindows
     @ScaledMetric(relativeTo: .subheadline) private var headerHeight = 38.0
     @ScaledMetric(relativeTo: .subheadline) private var dot = 7.0
 
@@ -41,10 +39,6 @@ struct GamePane: View {
                         router.workspace.assign(other, toPane: index)
                     }
                 }
-                if multipleWindows {
-                    Divider()
-                    Button("Open in New Window", systemImage: "macwindow.badge.plus") { openWindow(id: GameWindowScene.id, value: id) }
-                }
             } label: {
                 HStack(spacing: 6) {
                     if summary.live { Circle().fill(BoardTheme.green).frame(width: dot, height: dot) }
@@ -68,8 +62,4 @@ struct GamePane: View {
         .background(focused ? BoardTheme.card2 : BoardTheme.card)
         .foregroundStyle(BoardTheme.text)
     }
-}
-
-enum GameWindowScene {
-    static let id = "game-window"
 }

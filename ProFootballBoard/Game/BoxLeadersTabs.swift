@@ -12,10 +12,7 @@ struct BoxTab: View {
             teamStats
         } else {
             VStack(spacing: 10) {
-                Picker("Box score", selection: $mode) {
-                    ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
+                ScaledSegments(label: "Box score", options: Mode.allCases.map { ($0, $0.rawValue) }, selection: $mode)
                 switch mode {
                 case .team: teamStats
                 case .players: players
@@ -55,12 +52,8 @@ struct BoxTab: View {
 
     @ViewBuilder private var players: some View {
         if sheet.playerBox.ready {
-            Picker("Team", selection: $side) {
-                Text("Both").tag(PlayerSide.both)
-                Text(sheet.awayAbbr).tag(PlayerSide.away)
-                Text(sheet.homeAbbr).tag(PlayerSide.home)
-            }
-            .pickerStyle(.segmented)
+            ScaledSegments(label: "Team", options: [(PlayerSide.both, "Both"), (.away, sheet.awayAbbr), (.home, sheet.homeAbbr)],
+                           selection: $side)
             let groups = sheet.playerBox.groups(side)
             if groups.isEmpty {
                 SheetEmpty(text: "No player stats for \(side == .home ? sheet.homeAbbr : sheet.awayAbbr) yet.", systemImage: "person.3")
@@ -202,6 +195,41 @@ struct LeadersTab: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+        }
+    }
+}
+
+
+/// A segmented choice built from scaled text, so it grows with the text zoom (the system segmented control does not).
+struct ScaledSegments<T: Hashable>: View {
+    let label: String
+    let options: [(T, String)]
+    @Binding var selection: T
+    @ScaledMetric(relativeTo: .subheadline) private var minHeight = 34.0
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 2) { buttons }
+            VStack(spacing: 2) { buttons }
+        }
+        .padding(2)
+        .background(BoardTheme.chip, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    private var buttons: some View {
+        ForEach(options.indices, id: \.self) { i in
+            let on = options[i].0 == selection
+            Button { selection = options[i].0 } label: {
+                Text(options[i].1).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    .frame(maxWidth: .infinity, minHeight: minHeight)
+                    .background(on ? BoardTheme.gold : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .foregroundStyle(on ? Color.black : BoardTheme.text)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(on ? .isSelected : [])
         }
     }
 }

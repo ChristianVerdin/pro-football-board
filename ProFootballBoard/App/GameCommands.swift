@@ -8,8 +8,6 @@ extension FocusedValues {
 struct GameCommands: Commands {
     let zoom: TextZoom
     @FocusedValue(\.router) private var router
-    @Environment(\.openWindow) private var openWindow
-    @Environment(\.supportsMultipleWindows) private var multipleWindows
 
     private var ws: Workspace? { router?.workspace.state }
     private var hasGames: Bool { !(ws?.open.isEmpty ?? true) }
@@ -66,10 +64,6 @@ struct GameCommands: Commands {
             Button("Split Four") { router?.workspace.setLayout(4) }
                 .keyboardShortcut("4", modifiers: [.command, .option])
                 .disabled(!hasGames)
-            Divider()
-            Button("Open Game in New Window") { if let id = ws?.selected { openWindow(id: GameWindowScene.id, value: id) } }
-                .keyboardShortcut("n", modifiers: [.command, .shift])
-                .disabled(!multipleWindows || ws?.selected == nil)
         }
     }
 }

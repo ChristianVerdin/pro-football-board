@@ -5,6 +5,7 @@ struct GamesView: View {
     @Environment(Router.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var states = GameViewStates()
     @ScaledMetric private var paneMin = 340.0
 
@@ -13,10 +14,10 @@ struct GamesView: View {
     var body: some View {
         let ws = router.workspace.state
         VStack(spacing: 0) {
-            GameTabStrip(canSplit: sizeClass != .compact)
+            GameTabStrip(canSplit: canSplit)
             Divider().overlay(BoardTheme.line)
             GeometryReader { geo in
-                let split = sizeClass != .compact && geo.size.width >= Self.splitMinWidth && ws.visibleCount > 1
+                let split = canSplit && geo.size.width >= Self.splitMinWidth && ws.visibleCount > 1
                 let ids = split ? ws.shown : (ws.selected.map { [$0] } ?? [])
                 Group {
                     if ws.open.isEmpty {
@@ -39,6 +40,10 @@ struct GamesView: View {
         }
         .background(BoardTheme.bg.ignoresSafeArea())
     }
+
+    /// At accessibility text sizes the panes would be too short to read, so the selected game takes the screen
+    /// (the tab strip stays, and the split returns when the text gets smaller).
+    private var canSplit: Bool { sizeClass != .compact && !typeSize.isAccessibilitySize }
 
     private struct PollKey: Equatable {
         var ids: [String]

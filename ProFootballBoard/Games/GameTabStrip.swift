@@ -5,8 +5,6 @@ struct GameTabStrip: View {
     let canSplit: Bool
     @Environment(Router.self) private var router
     @Environment(BoardStore.self) private var board
-    @Environment(\.openWindow) private var openWindow
-    @Environment(\.supportsMultipleWindows) private var multipleWindows
     @ScaledMetric(relativeTo: .subheadline) private var row = 36.0
     @ScaledMetric(relativeTo: .subheadline) private var dot = 7.0
 
@@ -66,9 +64,6 @@ struct GameTabStrip: View {
         .background(selected ? BoardTheme.gold : BoardTheme.chip, in: Capsule())
         .overlay(Capsule().stroke(onScreen && !selected ? BoardTheme.gold.opacity(0.8) : .clear, lineWidth: 1.5))
         .contextMenu {
-            if multipleWindows {
-                Button("Open in New Window", systemImage: "macwindow.badge.plus") { openWindow(id: GameWindowScene.id, value: id) }
-            }
             Button("Close Game", systemImage: "xmark", role: .destructive) { router.workspace.close(id) }
         }
     }

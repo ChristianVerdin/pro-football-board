@@ -27,7 +27,7 @@ struct PlayerBoxCategory: Equatable, Sendable, Decodable, Identifiable {
     static let order = ["passing", "rushing", "receiving", "fumbles", "defensive", "interceptions",
                         "kickReturns", "puntReturns", "kicking", "punting"]
     static let maxLabels = 14
-    static let maxRows = 40
+    static let maxRows = 60
 
     var key: String
     var title: String
