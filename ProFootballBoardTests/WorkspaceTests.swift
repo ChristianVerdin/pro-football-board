@@ -217,3 +217,19 @@ final class WorkspaceModelTests: XCTestCase {
         XCTAssertFalse(board.isActive)
     }
 }
+
+@MainActor
+final class WorkspaceClaimTests: XCTestCase {
+    func testOnlyFirstWindowSaves() {
+        let d = UserDefaults(suiteName: "claim-\(UUID().uuidString)")!
+        let a = WorkspaceModel(defaults: d, key: "k", deferClaim: true)
+        let b = WorkspaceModel(defaults: d, key: "k", deferClaim: true)
+        a.claimSaving()
+        b.open("g9")
+        b.claimSaving()
+        XCTAssertTrue(b.state.open.isEmpty)
+        a.open("g1")
+        b.open("g2")
+        XCTAssertEqual(WorkspaceModel(defaults: d, key: "k").state.open, ["g1"])
+    }
+}

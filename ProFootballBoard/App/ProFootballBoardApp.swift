@@ -32,7 +32,7 @@ private struct WindowRoot: View {
     @State private var router: Router
 
     init(seed: String?, persistent: Bool) {
-        let r = Router(workspace: WorkspaceModel(key: persistent ? WorkspaceModel.primaryKey : nil))
+        let r = Router(workspace: WorkspaceModel(key: persistent ? WorkspaceModel.primaryKey : nil, deferClaim: true))
         if let seed { r.open(.game(seed)) }
         _router = State(initialValue: r)
     }
@@ -41,6 +41,7 @@ private struct WindowRoot: View {
         RootView()
             .environment(router)
             .focusedSceneValue(\.router, router)
+            .onAppear { router.workspace.claimSaving() }
             .onOpenURL { router.open(url: $0) }
     }
 }

@@ -68,20 +68,22 @@ final class TextZoom {
 struct TextZoomModifier: ViewModifier {
     let zoom: TextZoom
     @Environment(\.dynamicTypeSize) private var system
-    @State private var pinch: CGFloat = 1
+    @GestureState private var pinching = false
+    @State private var stepped: CGFloat = 1
 
     func body(content: Content) -> some View {
         content
             .transformEnvironment(\.dynamicTypeSize) { if let s = zoom.size { $0 = s } }
             .onChange(of: system, initial: true) { _, new in zoom.system = new }
+            .onChange(of: pinching) { _, active in if !active { stepped = 1 } }
             .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { value in
-                        let ratio = value.magnification / pinch
-                        if ratio > 1.18 { zoom.zoomIn(); pinch = value.magnification }
-                        else if ratio < 0.85 { zoom.zoomOut(); pinch = value.magnification }
+                        let ratio = value.magnification / stepped
+                        if ratio > 1.18 { zoom.zoomIn(); stepped = value.magnification }
+                        else if ratio < 0.85 { zoom.zoomOut(); stepped = value.magnification }
                     }
-                    .onEnded { _ in pinch = 1 }
+                    .updating($pinching) { _, state, _ in state = true }
             )
     }
 }
