@@ -301,11 +301,12 @@ struct GameSheet: Equatable, Sendable, Decodable {
     var winProb: WinProbSeries
     var box: [BoxRow]
     var leaders: SheetLeaders
+    var playerBox: PlayerBox
     var warnings: [String]
 
     private enum CodingKeys: String, CodingKey {
         case ok, id, stale, state, status, period, periodLabel, clock, teams, linescores, result, scoring, drives, tracker
-        case winprob, box, leaders, warnings
+        case winprob, box, leaders, warnings, playerBox
         case fetchedAt = "fetched_at", lastPlayWallclock = "last_play_wallclock", overtimePeriods = "ot_periods"
         case currentDriveID = "current_drive_id"
     }
@@ -331,6 +332,7 @@ struct GameSheet: Equatable, Sendable, Decodable {
         currentDriveID = c.str(.currentDriveID); tracker = c.obj(.tracker)
         winProb = c.obj(.winprob) ?? WinProbSeries()
         box = c.list(.box); leaders = c.obj(.leaders) ?? SheetLeaders.empty
+        playerBox = c.obj(.playerBox) ?? PlayerBox()
         warnings = c.strings(.warnings)
     }
 

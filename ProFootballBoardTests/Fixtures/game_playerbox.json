@@ -1,0 +1,13 @@
+{"ok":true,"id":"401873099","state":"post","period":4,"teams":{"away":{"abbr":"KC","name":"Chiefs"},"home":{"abbr":"BUF","name":"Bills"}},
+ "playerBox":{"ready":true,
+  "away":[
+   {"key":"rushing","title":"Rushing","labels":["CAR","YDS","AVG","TD"],"long":["Carries","Yards","Yards per carry","Touchdowns"],
+    "rows":[{"id":"1","name":"Isiah Pacheco","no":"10","pos":"RB","stats":["14","61","4.4","1"]}],"totals":["20","88","4.4","1"]},
+   {"key":"passing","title":"Passing","labels":["C/ATT","YDS","TD","INT"],"long":["Completions/Attempts","Yards","Touchdowns","Interceptions"],
+    "rows":[{"id":"3139477","name":"Patrick Mahomes","no":"15","pos":"QB","stats":["22/31","254","2","0"]}],"totals":["22/31","254","2","0"]},
+   {"key":"specialTeams","title":"Special Teams","labels":["X"],"long":[""],"rows":[{"id":"","name":"Someone","no":"","pos":"","stats":["1"]}],"totals":[]}
+  ],
+  "home":[
+   {"key":"receiving","title":"Receiving","labels":["REC","YDS"],"long":["Receptions","Yards"],
+    "rows":[{"id":"9","name":"Khalil Shakir","no":"10","pos":"WR","stats":["6","80"]}],"totals":[]}
+  ]}}
