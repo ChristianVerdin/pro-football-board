@@ -103,6 +103,8 @@ play data come from ESPN's public feed, season metrics from nflverse (CC BY 4.0)
 To see live state in review: the board loads the current week. Outside game windows games show as scheduled or
 final, and the game sheet opens for any final game. Support: hoynelabs@gmail.com.
 
+NEW IN 1.0.2: (1) Game tabs. Tapping a game now opens it full screen in a Games tab instead of a sheet; each game opened becomes a tab (up to eight), and Board returns to the board. (2) Split view on iPad and Mac: the layout buttons in the Games tab show two, three or four open games side by side, each with its own Drives, Plays, Win prob, Scoring, Box and Leaders. (3) Box now has Team and Players: Players lists every player's stats by category for both teams, from the same ESPN box score through our server. (4) Zoom: View menu or Command-plus, Command-minus and Command-0 with a keyboard, pinch on touch screens, and a Text Size control in About. No new data, accounts, services or permissions. To see it on iPad: open the Board, tap two games, then pick the two-pane layout in the Games tab.
+
 ## TestFlight plan
 
 1. Create the app record (name Pro Football Board, bundle `com.hoynelabs.profootballboard`, SKU `profootballboard`,
