@@ -156,7 +156,7 @@ struct PlayerCategoryCard: View {
             .font(.subheadline.monospacedDigit().weight(bold ? .heavy : .regular))
             .foregroundStyle(bold ? .secondary : .primary)
             .padding(.horizontal, cellPad)
-            .frame(height: rowHeight, alignment: .trailing)
+            .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight, alignment: .trailing)
             .accessibilityHidden(true)
     }
 
@@ -166,7 +166,7 @@ struct PlayerCategoryCard: View {
             let sub = [row.number.isEmpty ? nil : "#" + row.number, row.position.isEmpty ? nil : row.position].compactMap { $0 }
             Text(sub.joined(separator: " · ")).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
-        .frame(height: rowHeight, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(category.accessibilityLabel(for: row))
     }

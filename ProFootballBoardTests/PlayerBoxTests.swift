@@ -16,6 +16,19 @@ final class PlayerBoxTests: XCTestCase {
         XCTAssertEqual(passing.accessibilityLabel(for: passing.rows[0]), "Patrick Mahomes, C/ATT 22/31, YDS 254, TD 2, INT 0")
     }
 
+    func testRealServerPayloadHasCategoriesForBothTeams() throws {
+        let sheet: GameSheet = try Fixture.load("game_playerbox_real")
+        let box = sheet.playerBox
+        XCTAssertTrue(box.ready)
+        XCTAssertEqual(box.away.first?.key, "passing")
+        XCTAssertEqual(box.home.first?.key, "passing")
+        for cat in box.away + box.home {
+            XCTAssertFalse(cat.rows.isEmpty)
+            XCTAssertEqual(cat.long.count, cat.labels.count)
+            XCTAssertTrue(cat.rows.allSatisfy { $0.stats.count == cat.labels.count })
+        }
+    }
+
     func testMissingKeyIsNotReady() throws {
         let sheet: GameSheet = try Fixture.load("game_live")
         XCTAssertFalse(sheet.playerBox.ready)
