@@ -1,7 +1,7 @@
 # Pro Football Board: App Store notes
 
 Bundle `com.hoynelabs.profootballboard` (widget `.widget`, tests `.tests`), team 3V73W9NUZ6, Hoyne Labs LLC.
-Version 1.0.1 (build 3), iOS 17.0+, iPhone and iPad. Stats only: no wagering content or vocabulary anywhere, including metadata and screenshots
+Version 1.0.2 (build 4), iOS 17.0+, iPhone and iPad. Stats only: no wagering content or vocabulary anywhere, including metadata and screenshots
 (`scripts/check.py` scans the repo for it, and CI runs it on every push).
 
 ## Status and versions
@@ -10,7 +10,7 @@ Version 1.0.1 (build 3), iOS 17.0+, iPhone and iPad. Stats only: no wagering con
 | --- | --- | --- | --- |
 | 1.0.0 (2) | 11-15 | never released | First submission. In review for 12 days, then removed from review on 11-27 before a decision |
 | 1.0.1 (3) | 11-27 | 11-29 15:25 | First release: clearer suspended and delayed states, a season-complete message, a retry when the live call is refused, widget cache labels, a once-per-version rating prompt |
-| 1.0.2 (4) | not submitted | not live | Games open in tabs, split view of up to four games, app-wide zoom (menu, Command-plus/minus/0, pinch, Text Size), Box tab Players view. Copy: `metadata/version/1.0.2/en-US.json`; release with `scripts/release.sh --bump 1.0.2` |
+| 1.0.2 (4) | 11-29 22:37 | 11-30 08:38 | Games open in tabs, split view of up to four games, app-wide zoom (menu, Command-plus/minus/0, pinch, Text Size), Box tab Players view. Copy: `metadata/version/1.0.2/en-US.json` |
 
 All dates 2026, Central. Release type is `AFTER_APPROVAL`, so approval puts the version on the store by itself.
 Available in the United States only. 1.0.1 reuses the 1.0.0 version record, renamed, with build 3 attached.
@@ -19,9 +19,9 @@ Check the state with `asc review status --app <app id>`.
 ## Listing copy
 
 - App info: `metadata/app-info/en-US.json` (name, subtitle, privacy URL). Category: Sports (`metadata/categories.json`).
-- Version copy: `metadata/version/1.0.1/en-US.json` (description, keywords, promotional text, What's New, URLs);
-  the 1.0.0 file is kept for history. Apple takes no What's New text on a first release, so that field waits
-  for the version after the first one that goes live.
+- Version copy: `metadata/version/<version>/en-US.json` (description, keywords, promotional text, What's New, URLs);
+  the live version is 1.0.2, and the older files are kept for history. Apple takes no What's New text on a first
+  release, so 1.0.1 has none.
 - Support https://cfbgameday.app/nfl/support, privacy https://cfbgameday.app/nfl/privacy, marketing https://cfbgameday.app/nfl.
   The pages are `nfl/support.html` and `nfl/privacy.html` in the
   [cfb-gameday-board](https://github.com/ChristianVerdin/cfb-gameday-board) repo, which serves the site; both are live.

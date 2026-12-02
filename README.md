@@ -7,7 +7,7 @@ No accounts, push, analytics or ads. Times are shown in America/Chicago.
 Independent and unofficial. Not affiliated with, endorsed or sponsored by the National Football League or any team.
 Scores and play data via ESPN. Season metrics from nflverse (CC BY 4.0). Weather by Open-Meteo.com (CC BY 4.0).
 
-_Status, 2026-11-29: version 1.0.1 (build 3) is on the App Store, in the United States only: https://apps.apple.com/app/id6835216593. Version history: `APP_STORE.md`._
+_Status, 2026-11-30: version 1.0.2 (build 4) is on the App Store, in the United States only: https://apps.apple.com/app/id6835216593. Version history: `APP_STORE.md`._
 
 ## Layout
 
@@ -17,7 +17,7 @@ _Status, 2026-11-29: version 1.0.1 (build 3) is on the App Store, in the United 
 | `ProFootballBoard/Model/` | Tolerant Codable models, game merge, window classifier, field geometry, desk ranking |
 | `ProFootballBoard/Data/` | `APIClient`, `BoardStore`, `GameStore`, `FollowStore`, `Router` |
 | `ProFootballBoard/App/` | App entry point and the tab shell |
-| `ProFootballBoard/Board`, `Game`, `Shared`, `Intents` | Feature views |
+| `ProFootballBoard/Board`, `Game`, `Games`, `Shared`, `Intents` | Feature views (`Games`: game tabs and the split view, from 1.0.2) |
 | `ProFootballBoardWidget/` | WidgetKit extension; compiles `Model/` and `Data/` too |
 | `ProFootballBoardTests/` | Unit tests and captured fixtures |
 
